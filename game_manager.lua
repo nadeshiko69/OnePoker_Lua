@@ -1,5 +1,4 @@
 local deck_manager = require("deck_manager")
-local card_conf = require("card_config")
 local const_value = require("const_value")
 local game_manager = {}
 
@@ -19,25 +18,25 @@ function game_manager.game_demo()
 end
 
 function game_manager.compare_set_cards(set_card)
-    local player1_set_card_indexes = card_conf.get_card_info(set_card["player1"])
-    local player2_set_card_indexes = card_conf.get_card_info(set_card["player2"])
+    local player1_set_card_indexes = deck_manager.get_card_info(set_card["player1"])
+    local player2_set_card_indexes = deck_manager.get_card_info(set_card["player2"])
 
-    print("player1 setcard : ".. ranks[player1_set_card_indexes["rank"]])
-    print("player2_setcard : ".. ranks[player2_set_card_indexes["rank"]])
+    print("player1 setcard : ".. const_value.RANKS[player1_set_card_indexes["rank"]])
+    print("player2_setcard : ".. const_value.RANKS[player2_set_card_indexes["rank"]])
     
     -- 先に特殊勝利条件を調査
     ---- JOKERによる特殊勝利
-    if     player1_set_card_indexes["rank"] == JOKER_RANK then
+    if     player1_set_card_indexes["rank"] == const_value.JOKER_RANK then
         print("player1 win : joker")
         return const_value.PLAYER1_RET
-    elseif player2_set_card_indexes["rank"] == JOKER_RANK then
+    elseif player2_set_card_indexes["rank"] == const_value.JOKER_RANK then
         print("player2 win : joker")
         return const_value.PLAYER2_RET
     ---- 2による特殊勝利
-    elseif ranks[player1_set_card_indexes["rank"]] == "2" and ranks[player2_set_card_indexes["rank"]] == "A" then
+    elseif const_value.RANKS[player1_set_card_indexes["rank"]] == "2" and const_value.RANKS[player2_set_card_indexes["rank"]] == "A" then
         print("player1 win : 2 beats A")
         return const_value.PLAYER1_RET
-    elseif   ranks[player1_set_card_indexes["rank"]] == "A" and ranks[player2_set_card_indexes["rank"]] == "2" then
+    elseif   const_value.RANKS[player1_set_card_indexes["rank"]] == "A" and const_value.RANKS[player2_set_card_indexes["rank"]] == "2" then
         print("player2 win : 2 beats A")
         return const_value.PLAYER2_RET
     end

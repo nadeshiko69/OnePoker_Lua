@@ -1,5 +1,5 @@
 
-local card_conf = require("card_config")
+local const_value = require("const_value")
 local deck_manager = {}
 
 deck_manager.set_card = {}
@@ -53,7 +53,36 @@ function deck_manager.fill_hands(deck)
     table.insert(deck_manager.player2_hands, table.remove(deck)) 
 end
 
+function deck_manager.get_card_info(id)
+    assert(type(id) == "number", "id must be a number")
+    assert(id >= 1 and id <= 53, "id must be in range [1, 52]")
 
+    if id == 53 then
+        -- Joker
+        local info = { id = 53, suit = const_value.JOKER_SUIT, rank = const_value.JOKER_RANK, label = "Joker" }
+        return info
+    end
+
+    index = deck_manager.get_suit_and_rank_index(id)
+
+    local suit = index["suit_index"]
+    local rank = index["rank_index"]
+    local label = string.format("%s %s", suit, rank)
+
+    return { id = id, suit = suit, rank = rank, label = label }
+end
+
+function deck_manager.get_suit_and_rank_index(id)
+    -- 1..13:Hearts, 14..26:Diamonds, 27..39:Clubs, 40..52:Spades
+    if id == 53 then
+        return {suit_index = const_value.JOKER_SUIT, rank_index = const_value.JOKER_RANK}
+    end
+
+    local suit_index = math.ceil(id / 13)                -- 1..4
+    local rank_index = ((id - 1) % 13) + 1               -- 1..13
+
+    return {suit_index = suit_index, rank_index = rank_index} 
+end
 -- -- Demo
 -- local decks = create_and_shuffle_deck()
 -- print(table.concat(decks, ", "))
