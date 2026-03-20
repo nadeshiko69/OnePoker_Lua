@@ -1,11 +1,11 @@
-local game_manager = require("game_manager")
-local deck_manager = require("deck_manager")
-local const_value = require("const_value")
+local game_manager = require(script.Parent.game_manager)
+local deck_manager = require(script.Parent.deck_manager)
+local const_value = require(script.Parent.const_value)
 
 local match_manager = {}
 
 match_manager.MAX_ROUND = 10
-local MIN_BET_VALUE = 3
+match_manager.MIN_BET_VALUE = 3
 
 match_manager.player1_life = -1
 match_manager.player2_life = -1
@@ -40,13 +40,13 @@ function match_manager.check_match_is_over()
 end
 
 -- 後処理
-function match_manager.update_match_info(winner)
+function match_manager.update_match_info(winner, bet_val)
     if winner == const_value.PLAYER1_RET then
-        match_manager.player1_life = match_manager.player1_life + MIN_BET_VALUE
-        match_manager.player2_life = match_manager.player2_life - MIN_BET_VALUE
+        match_manager.player1_life = match_manager.player1_life + bet_val
+        match_manager.player2_life = match_manager.player2_life - bet_val
     elseif winner == const_value.PLAYER2_RET then
-        match_manager.player1_life = match_manager.player1_life - MIN_BET_VALUE
-        match_manager.player2_life = match_manager.player2_life + MIN_BET_VALUE
+        match_manager.player1_life = match_manager.player1_life - bet_val
+        match_manager.player2_life = match_manager.player2_life + bet_val
     elseif winner == const_value.DRAW_RET then
         match_manager.player1_life = match_manager.player1_life + 0
         match_manager.player2_life = match_manager.player2_life - 0

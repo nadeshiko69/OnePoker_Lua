@@ -1,5 +1,5 @@
-local deck_manager = require("deck_manager")
-local const_value = require("const_value")
+local deck_manager = require(script.Parent.deck_manager)
+local const_value = require(script.Parent.const_value)
 local game_manager = {}
 
 -- 1 Game Demo

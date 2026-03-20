@@ -25,6 +25,10 @@
       "$ignoreUnknownInstances": true,
       "$path": "src/ServerStorage"
     },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$path": "src/StarterGUI"
+    },
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "StarterCharacterScripts": {
