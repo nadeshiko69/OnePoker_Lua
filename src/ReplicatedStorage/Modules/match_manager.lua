@@ -4,26 +4,42 @@ local const_value = require(script.Parent.const_value)
 
 local match_manager = {}
 
-match_manager.MAX_ROUND = 10
 match_manager.MIN_BET_VALUE = 3
 
 match_manager.player1_life = -1
 match_manager.player2_life = -1
-match_manager.current_round = -1
 
 function match_manager.initialize()
     -- パラメータ初期化
+    game_manager.bet_val = 1
+
     match_manager.player1_life = 10
     match_manager.player2_life = 10
-    match_manager.current_round = 1
 
     -- 山札作成
     deck_manager.decks = deck_manager.create_and_shuffle_deck()
     print("-- Initial Hand --")
     deck_manager.player1_hands, deck_manager.player2_hands = deck_manager.create_initial_hand(deck_manager.decks)
-    print("Player 1's hand: " .. table.concat(deck_manager.player1_hands, ", "))
-    print("Player 2's hand: " .. table.concat(deck_manager.player2_hands, ", "))
+    -- print("Player 1's hand: " .. table.concat(deck_manager.player1_hands, ", "))
+    -- print("Player 2's hand: " .. table.concat(deck_manager.player2_hands, ", "))
+    match_manager.show_player_hands()
+    match_manager.get_up_down() 
+end
 
+function match_manager.show_player_hands()
+    local hand1 = deck_manager.get_suit_and_rank_index(deck_manager.player1_hands[1])
+    local hand2 = deck_manager.get_suit_and_rank_index(deck_manager.player1_hands[2])
+
+    print("Your Hand : ")
+    print(hand1["suit_index"], hand2["suit_index"])
+end
+
+
+function match_manager.get_up_down() 
+    print("player1")
+    print(deck_manager.get_up_down(deck_manager.player1_hands))
+    print("player2")
+    print(deck_manager.get_up_down(deck_manager.player2_hands))
 end
 
 function match_manager.check_match_is_over()
@@ -62,9 +78,11 @@ end
 function match_manager.start_next_game()
     deck_manager.set_card = {}
     deck_manager.fill_hands(deck_manager.decks)
-    print("Player 1's hand: " .. table.concat(deck_manager.player1_hands, ", "))
-    print("Player 2's hand: " .. table.concat(deck_manager.player2_hands, ", "))
-    match_manager.current_round = match_manager.current_round + 1
+    -- print("Player 1's hand: " .. table.concat(deck_manager.player1_hands, ", "))
+    -- print("Player 2's hand: " .. table.concat(deck_manager.player2_hands, ", "))
+    match_manager.show_player_hands()
+    match_manager.get_up_down() 
+    game_manager.current_round = game_manager.current_round + 1
 end
 
 return match_manager

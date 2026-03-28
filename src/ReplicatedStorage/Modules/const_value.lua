@@ -5,6 +5,8 @@ const_value.PLAYER1_RET = 1
 const_value.PLAYER2_RET = 2
 const_value.DRAW_RET = 0
 const_value.ERROR_RET = -1
+const_value.OK_RET = 98    
+const_value.NG_RET = 99
 
 
 -- カードの数値とスーツ
@@ -27,5 +29,19 @@ const_value.RANKS = {
 const_value.SUITS = { "Hearts", "Diamonds", "Clubs", "Spades", "Joker" }
 const_value.JOKER_RANK  = 14
 const_value.JOKER_SUIT = 5
+
+function const_value.sleep(n)
+    os.execute("sleep " .. tonumber(n)) -- Linux
+end
+-- function sleep(n)
+-- if n > 0 then
+-- os.execute("ping -n " .. tonumber(n + 1) .. " localhost > NUL")
+-- end
+-- end
+
+-- Playerインスタンス作成
+local player = require("player_manager")
+player1 = Player:new("Player")
+player2 = Player:new("CPU")
 
 return const_value

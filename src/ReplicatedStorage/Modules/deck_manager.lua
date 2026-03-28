@@ -84,4 +84,51 @@ function deck_manager.get_suit_and_rank_index(id)
     return {suit_index = suit_index, rank_index = rank_index} 
 end
 
+function deck_manager.get_up_down(hand)
+    local up_cards = 0
+    if deck_manager.get_suit_and_rank_index(hand[1])["rank_index"] > 7 then
+        up_cards = up_cards + 1
+    end
+    if deck_manager.get_suit_and_rank_index(hand[1])["rank_index"] > 7 then
+        up_cards = up_cards + 1
+    end
+
+    if up_cards == 0 then
+        print("DOWN / DOWN")
+    elseif up_cards == 1 then
+        print("UP / DOWN")
+    elseif up_cards == 2 then
+        print("UP / UP")
+    else
+        print("up down failed.")
+    end
+end
+-- -- Demo
+-- local decks = create_and_shuffle_deck()
+-- print(table.concat(decks, ", "))
+
+
+-- print("-- Initial Hand --")
+-- local player1_hands, player2_hands = create_initial_hand(decks)
+-- print("Player 1's hand: " .. table.concat(player1_hands, ", "))
+-- print("Player 2's hand: " .. table.concat(player2_hands, ", "))
+
+-- print("----")
+-- print("-- set card --")
+-- print("----")
+-- set_card_from_hand(player1_hands, 1, "player1")
+-- pop_card_from_hand(player1_hands, 1)
+-- set_card_from_hand(player2_hands, 2, "player2")
+-- pop_card_from_hand(player2_hands, 2)
+-- print("SET : " .. set_card["player1"] .. " vs " .. set_card["player2"])
+-- print("Player 1's hand: " .. table.concat(player1_hands, ", "))
+-- print("Player 2's hand: " .. table.concat(player2_hands, ", "))
+
+
+-- print("----")
+-- print("-- open card --")
+-- print("----")
+-- compare_set_cards(set_card)
+
+
 return deck_manager
