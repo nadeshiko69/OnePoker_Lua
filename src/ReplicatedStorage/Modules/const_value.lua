@@ -1,4 +1,4 @@
-const_value = {}
+local const_value = {}
 
 -- 勝敗を表す返り値
 const_value.PLAYER1_RET = 1
@@ -39,9 +39,9 @@ end
 -- end
 -- end
 
--- Playerインスタンス作成
-local player = require("player_manager")
-player1 = Player:new("Player")
-player2 = Player:new("CPU")
+-- -- Playerインスタンス作成
+-- local player = require("player_manager")
+-- player1 = Player:new("Player")
+-- player2 = Player:new("CPU")
 
 return const_value
